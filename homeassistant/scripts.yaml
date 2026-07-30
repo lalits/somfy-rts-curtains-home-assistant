@@ -1,0 +1,161 @@
+# All curtain commands funnel through curtain_send: queued (global
+# serialization - the myLink accepts one connection at a time) and
+# open/close are sent 3x, 2s apart (RTS frames are fire-and-forget;
+# repeats rescue dropped frames). Stop is single-send: stop on an idle
+# RTS motor means "go to favorite position".
+
+curtain_send:
+  alias: Curtain Send
+  mode: queued
+  max: 40
+  fields:
+    target:
+      description: Raw myLink cover entity
+    action:
+      description: open_cover / close_cover / stop_cover
+  sequence:
+    - service: "cover.{{ action }}"
+      target:
+        entity_id: "{{ target }}"
+    - delay:
+        seconds: 2
+    - if:
+        - condition: template
+          value_template: "{{ action != 'stop_cover' }}"
+      then:
+        - service: "cover.{{ action }}"
+          target:
+            entity_id: "{{ target }}"
+        - delay:
+            seconds: 2
+        - service: "cover.{{ action }}"
+          target:
+            entity_id: "{{ target }}"
+        - delay:
+            seconds: 2
+
+small_bedroom_curtains_up:
+  alias: Small Bedroom Curtains Up
+  icon: mdi:arrow-up-bold
+  mode: restart
+  sequence:
+    - repeat:
+        for_each: [cover.small_bedroom_1, cover.small_bedroom_2, cover.small_bedroom_3]
+        sequence:
+          - service: script.curtain_send
+            data:
+              target: "{{ repeat.item }}"
+              action: open_cover
+
+small_bedroom_curtains_down:
+  alias: Small Bedroom Curtains Down
+  icon: mdi:arrow-down-bold
+  mode: restart
+  sequence:
+    - repeat:
+        for_each: [cover.small_bedroom_1, cover.small_bedroom_2, cover.small_bedroom_3]
+        sequence:
+          - service: script.curtain_send
+            data:
+              target: "{{ repeat.item }}"
+              action: close_cover
+
+small_bedroom_curtains_stop:
+  alias: Small Bedroom Curtains Stop
+  icon: mdi:stop
+  mode: restart
+  sequence:
+    - repeat:
+        for_each: [cover.small_bedroom_1, cover.small_bedroom_2, cover.small_bedroom_3]
+        sequence:
+          - service: script.curtain_send
+            data:
+              target: "{{ repeat.item }}"
+              action: stop_cover
+
+bedroom_curtains_up:
+  alias: Bedroom Curtains Up
+  icon: mdi:arrow-up-bold
+  mode: restart
+  sequence:
+    - service: script.curtain_send
+      data:
+        target: cover.bedroom_2
+        action: open_cover
+
+bedroom_curtains_down:
+  alias: Bedroom Curtains Down
+  icon: mdi:arrow-down-bold
+  mode: restart
+  sequence:
+    - service: script.curtain_send
+      data:
+        target: cover.bedroom_2
+        action: close_cover
+
+bedroom_curtains_stop:
+  alias: Bedroom Curtains Stop
+  icon: mdi:stop
+  mode: restart
+  sequence:
+    - service: script.curtain_send
+      data:
+        target: cover.bedroom_2
+        action: stop_cover
+
+living_room_curtains_up:
+  alias: Living Room Curtains Up
+  icon: mdi:arrow-up-bold
+  mode: restart
+  sequence:
+    - repeat:
+        for_each:
+          - cover.living_1
+          - cover.living_2
+          - cover.living_3
+          - cover.living_4
+          - cover.living_5
+          - cover.living_6
+        sequence:
+          - service: script.curtain_send
+            data:
+              target: "{{ repeat.item }}"
+              action: open_cover
+
+living_room_curtains_down:
+  alias: Living Room Curtains Down
+  icon: mdi:arrow-down-bold
+  mode: restart
+  sequence:
+    - repeat:
+        for_each:
+          - cover.living_1
+          - cover.living_2
+          - cover.living_3
+          - cover.living_4
+          - cover.living_5
+          - cover.living_6
+        sequence:
+          - service: script.curtain_send
+            data:
+              target: "{{ repeat.item }}"
+              action: close_cover
+
+living_room_curtains_stop:
+  alias: Living Room Curtains Stop
+  icon: mdi:stop
+  mode: restart
+  sequence:
+    - repeat:
+        for_each:
+          - cover.living_1
+          - cover.living_2
+          - cover.living_3
+          - cover.living_4
+          - cover.living_5
+          - cover.living_6
+        sequence:
+          - service: script.curtain_send
+            data:
+              target: "{{ repeat.item }}"
+              action: stop_cover

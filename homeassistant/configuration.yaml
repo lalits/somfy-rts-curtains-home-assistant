@@ -2,6 +2,33 @@
 # Loads default set of integrations. Do not remove.
 default_config:
 
+homeassistant:
+  customize:
+    cover.small_bedroom_1:
+      device_class: curtain
+    cover.small_bedroom_2:
+      device_class: curtain
+    cover.small_bedroom_3:
+      device_class: curtain
+    cover.bedroom_1:
+      device_class: curtain
+    cover.bedroom_2:
+      device_class: curtain
+    cover.bedroom_3:
+      device_class: curtain
+    cover.living_1:
+      device_class: curtain
+    cover.living_2:
+      device_class: curtain
+    cover.living_3:
+      device_class: curtain
+    cover.living_4:
+      device_class: curtain
+    cover.living_5:
+      device_class: curtain
+    cover.living_6:
+      device_class: curtain
+
 # Load frontend themes from the themes folder
 frontend:
   themes: !include_dir_merge_named themes
@@ -16,9 +43,237 @@ http:
     - 127.0.0.1
     - ::1
 
+# Wrapper covers: every command goes through script.curtain_send
+# (queued + triple-send) instead of hitting the myLink directly.
+# These are what Google sees; the raw somfy_mylink covers are hidden.
+template:
+  - cover:
+      - name: Small Bedroom Curtain 1
+        unique_id: small_bedroom_curtain_1
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_1, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_1, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_1, action: stop_cover}
+      - name: Small Bedroom Curtain 2
+        unique_id: small_bedroom_curtain_2
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_2, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_2, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_2, action: stop_cover}
+      - name: Small Bedroom Curtain 3
+        unique_id: small_bedroom_curtain_3
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_3, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_3, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.small_bedroom_3, action: stop_cover}
+      - name: Living Room Curtain 1
+        unique_id: living_room_curtain_1
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_1, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_1, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_1, action: stop_cover}
+      - name: Living Room Curtain 2
+        unique_id: living_room_curtain_2
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_2, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_2, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_2, action: stop_cover}
+      - name: Living Room Curtain 3
+        unique_id: living_room_curtain_3
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_3, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_3, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_3, action: stop_cover}
+      - name: Living Room Curtain 4
+        unique_id: living_room_curtain_4
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_4, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_4, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_4, action: stop_cover}
+      - name: Living Room Curtain 5
+        unique_id: living_room_curtain_5
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_5, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_5, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_5, action: stop_cover}
+      - name: Living Room Curtain 6
+        unique_id: living_room_curtain_6
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_6, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_6, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.living_6, action: stop_cover}
+      - name: Bedroom Curtain 1
+        unique_id: bedroom_curtain_1
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_1, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_1, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_1, action: stop_cover}
+      - name: Bedroom Curtain 3
+        unique_id: bedroom_curtain_3
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_3, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_3, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_3, action: stop_cover}
+      - name: Bedroom Curtains
+        unique_id: bedroom_curtains
+        device_class: curtain
+        open_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_2, action: open_cover}
+        close_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_2, action: close_cover}
+        stop_cover:
+          - service: script.curtain_send
+            data: {target: cover.bedroom_2, action: stop_cover}
+
 google_assistant:
   project_id: your-gcp-project-id
   service_account: !include SERVICE_ACCOUNT.json
   report_state: true
   exposed_domains:
     - cover
+    - script
+  entity_config:
+    # raw myLink channels: hidden from Google (wrappers replace them)
+    cover.small_bedroom_1: {expose: false}
+    cover.small_bedroom_2: {expose: false}
+    cover.small_bedroom_3: {expose: false}
+    cover.living_1: {expose: false}
+    cover.living_2: {expose: false}
+    cover.living_3: {expose: false}
+    cover.living_4: {expose: false}
+    cover.living_5: {expose: false}
+    cover.living_6: {expose: false}
+    cover.bedroom_1: {expose: false}
+    cover.bedroom_2: {expose: false}
+    cover.bedroom_3: {expose: false}
+    script.curtain_send: {expose: false}
+    cover.small_bedroom_curtain_1:
+      name: Small Bedroom Curtain 1
+      room: Small bedroom
+      aliases:
+        - small bedroom curtain one
+    cover.small_bedroom_curtain_2:
+      name: Small Bedroom Curtain 2
+      room: Small bedroom
+      aliases:
+        - small bedroom curtain two
+    cover.small_bedroom_curtain_3:
+      name: Small Bedroom Curtain 3
+      room: Small bedroom
+      aliases:
+        - small bedroom curtain three
+    cover.living_room_curtain_1:
+      name: Living Room Curtain 1
+      room: Living Room
+      aliases:
+        - living room curtain one
+    cover.living_room_curtain_2:
+      name: Living Room Curtain 2
+      room: Living Room
+      aliases:
+        - living room curtain two
+    cover.living_room_curtain_3:
+      name: Living Room Curtain 3
+      room: Living Room
+      aliases:
+        - living room curtain three
+    cover.living_room_curtain_4:
+      name: Living Room Curtain 4
+      room: Living Room
+      aliases:
+        - living room curtain four
+    cover.living_room_curtain_5:
+      name: Living Room Curtain 5
+      room: Living Room
+      aliases:
+        - living room curtain five
+    cover.living_room_curtain_6:
+      name: Living Room Curtain 6
+      room: Living Room
+      aliases:
+        - living room curtain six
+    cover.bedroom_curtain_1:
+      name: Bedroom Curtain 1
+      room: Master bedroom
+      aliases:
+        - bedroom curtain one
+    cover.bedroom_curtain_3:
+      name: Bedroom Curtain 3
+      room: Master bedroom
+      aliases:
+        - bedroom curtain three
+    cover.bedroom_curtains:
+      name: Bedroom Curtains
+      room: Master bedroom
+      aliases:
+        - bedroom curtains
+        - master bedroom curtains
+        - all bedroom curtains
