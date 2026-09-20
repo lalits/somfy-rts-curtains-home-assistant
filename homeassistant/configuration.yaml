@@ -215,6 +215,7 @@ google_assistant:
     cover.bedroom_2: {expose: false}
     cover.bedroom_3: {expose: false}
     script.curtain_send: {expose: false}
+    script.curtain_send_raw: {expose: false}
     cover.small_bedroom_curtain_1:
       name: Small Bedroom Curtain 1
       room: Small bedroom

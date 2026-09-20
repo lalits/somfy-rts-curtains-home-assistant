@@ -3,6 +3,26 @@
 # open/close are sent 3x, 2s apart (RTS frames are fire-and-forget;
 # repeats rescue dropped frames). Stop is single-send: stop on an idle
 # RTS motor means "go to favorite position".
+#
+# Watchdog (Sep 20): the actual hub call lives in curtain_send_raw and is
+# started non-blocking, then awaited with a 15s cap. On Sep 18 a
+# somfy_mylink call hung forever after a hub timeout and wedged this
+# queue for 2 days. If a send hangs now: kill it, reload the myLink
+# integration, drop the rest of this command, and let the queue move on.
+
+curtain_send_raw:
+  alias: Curtain Send Raw
+  mode: single
+  fields:
+    target:
+      description: Raw myLink cover entity
+    action:
+      description: open_cover / close_cover / stop_cover
+  sequence:
+    - service: "cover.{{ action }}"
+      target:
+        entity_id: "{{ target }}"
+      continue_on_error: true
 
 curtain_send:
   alias: Curtain Send
@@ -14,25 +34,40 @@ curtain_send:
     action:
       description: open_cover / close_cover / stop_cover
   sequence:
-    - service: "cover.{{ action }}"
-      target:
-        entity_id: "{{ target }}"
-    - delay:
-        seconds: 2
-    - if:
-        - condition: template
-          value_template: "{{ action != 'stop_cover' }}"
-      then:
-        - service: "cover.{{ action }}"
-          target:
-            entity_id: "{{ target }}"
-        - delay:
-            seconds: 2
-        - service: "cover.{{ action }}"
-          target:
-            entity_id: "{{ target }}"
-        - delay:
-            seconds: 2
+    - repeat:
+        count: "{{ 1 if action == 'stop_cover' else 3 }}"
+        sequence:
+          - service: script.turn_on
+            target:
+              entity_id: script.curtain_send_raw
+            data:
+              variables:
+                target: "{{ target }}"
+                action: "{{ action }}"
+          - wait_template: "{{ is_state('script.curtain_send_raw', 'on') }}"
+            timeout:
+              seconds: 1
+            continue_on_timeout: true
+          - wait_template: "{{ is_state('script.curtain_send_raw', 'off') }}"
+            timeout:
+              seconds: 15
+            continue_on_timeout: true
+          - if:
+              - condition: template
+                value_template: "{{ not wait.completed }}"
+            then:
+              - service: script.turn_off
+                target:
+                  entity_id: script.curtain_send_raw
+              - service: homeassistant.reload_config_entry
+                target:
+                  entity_id: "{{ target }}"
+              - delay:
+                  seconds: 10
+              - stop: "myLink send hung - integration reloaded, command dropped"
+                error: true
+          - delay:
+              seconds: 2
 
 small_bedroom_curtains_up:
   alias: Small Bedroom Curtains Up
