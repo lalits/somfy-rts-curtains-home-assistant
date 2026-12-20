@@ -1,0 +1,10 @@
+# Secrets and Home Assistant runtime state: never commit these
+SERVICE_ACCOUNT.json
+secrets.yaml
+.storage/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+.DS_Store
